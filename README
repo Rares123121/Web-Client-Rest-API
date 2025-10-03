@@ -1,0 +1,54 @@
+# Copyright Gheorghe Rares-Mihail 321CA 2025
+
+Precizari:
+    - Functiile din fisierele buffer.cpp/.h, helpers.cpp/.h si requests.cpp/.h
+    sunt luate din cadrul Laboratorului 9, cu mici schimbari/adaugari 
+    asupra lor.
+    - Headerul json.hpp este luat din repository-ul de Github
+    https://github.com/nlohmann/json/tree/develop/single_include/nlohmann, pus 
+    in enuntul temei.
+
+Functionalitate:
+
+        Folosesc variabilele globale pentru retine informatiile referitoare la
+    cookie-uri, nume si token-ul JWT.
+        In functia 'main' ma ocup de prelucrarea si citirea comenzilor de la
+    tastatura.
+        In functia 'loginAdmin' extrag cookie-ul pentru admin in cazul in care
+    raspunsul primit inapoi de la server este bun. Folosesc doi pointeri pentru
+    a extrage cookieul din raspuns.
+        In functia 'addUser' verific daca adminul este logat pentru a putea 
+    adauga un user, iar apoi verific raspunsul primit de la server.
+        In functia 'getUsers' extrag lista userilor parcurgand raspunsul de la
+    server si extragand numele si parola, folosind pointeri.
+        In functia 'deleteUser' sterg un user, daca am permisiuni.
+        In functia 'logoutAdmin' deloghez adminul, stergand astfel si cookieul
+    acestuia.
+        In functia 'loginNormal' loghez un utilizator normal, pentru care retin
+    cookieul si numele.
+        In functia 'getAccess' extrag tokenul JWT pe care il memorez in
+    variabila token.
+        In functia 'getMovies' afisez o lista de tipul *id - titlu* cu filmele
+    prezente pe server. Folosesc pointeri de tip char pentru a extrage ce am
+    nevoie.
+        In functia 'addMovie' adaug un film. Body-ul pentru mesaj il fac
+    folosind functionalitati din json.hpp.
+        In functia 'getMoviue' afisez detaliile unui film, folosind
+    functionalitati din biblioteca json.hpp. Astfel, parsez un sir si afisez
+    detaliile filmului in format JSON.
+        In functia 'updateMovie' actualizez detaliile unui film.
+        In functia 'deleteMoive' sterg un film.
+        In functia 'getCollectii' afisez o lista cu toate colectiile de filme
+    de pe server. Detaliile le extrag din raspusnul de la server.
+        In functia 'getCollection' afisdez informatii doar despre o colectie
+    anume, daca aceasta exista.
+        In functia 'addColl' imi retin un vector cu id-urile filmelor pe care
+    trebuie sa le adaug in colectie. Apoi, daca filmul exista, il adaug, altfel
+    afisez un mesaj de eroare.
+        In functia 'delCollection' sterg o colectie daca aceasta exista.
+        In functiile 'add_movie_to_col' si 'delFromCol' adaug/sterg un film
+    intr-o/dintr-o colectie existenta.
+        In functia 'logout_normal' deloghez userul curent si dau clear la nume,
+    cookie si la token. 
+
+
